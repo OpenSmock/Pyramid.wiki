@@ -71,7 +71,29 @@ Pour ajouter un nouveau panneau il suffit de modifier la méthode `#addPanelsOn:
 
 ## Ajouter un bouton
 
-Si on veut ajouter un bouton ...
+```st
+addPanelsOn: aPyramidSimpleWindow
+
+	| button |
+	button := SpButtonPresenter new
+		          icon: (self iconNamed: #smallDebug);
+		          action: [ Transcript crShow: 'click' ];
+		          yourself.
+	aPyramidSimpleWindow
+		at: #topLeft
+		addItem: [ :builder | builder makeButtonWithIcon: button order: 200 ]
+```
+
+Le `builder` des zones `#topLeft`, `#topCenter` et `#topRight` et un objet `PyramidToolbarPanelBuilder`. Il faut utiliser la méthode `makeButtonWithIcon: aSpButtonPresenter order: aNumber` pour ajouter un nouveau bouton, avec `aSpButtonPresenter`, un bouton SPEC qui possède une icone mais pas de label, et `aNumber`, un nombre compris entre `-10000` et `10000`. Les boutons seront placés selon la valeur de `aNumber` croissant Attention certaines valeurs sont réservées.
+
+| Plugin                     | #topLeft                             | #topCenter   | #topRight                           |
+|----------------------------|--------------------------------------|--------------|-------------------------------------|
+| PyramidPluginDynamicLayout | **-9999** : Changer le layout gauche |              | **9999** : Changer le layout gauche |
+| PyramidSavePlugin          | **1** : Sauvegarder                  |              |                                     |
+| PyramidSavePlugin          | **2** : Sauvegarder (menu)           |              |                                     |
+| PyramidSpacePlugin         | **5** : rafraichir le BlSpace        |              |                                     |
+| PyramidHistoryPlugin       |                                      | **1** : undo |                                     |
+| PyramidHistoryPlugin       |                                      | **2** : redo |                                     |
 
 ## Ajouter un onglet
 ## Ajouter un menu contextuel
