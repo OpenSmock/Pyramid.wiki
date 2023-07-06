@@ -68,7 +68,10 @@ Il est possible de rajouter des panneaux dans 6 endroits avec le `PyramidWindow`
 ![image](https://github.com/OpenSmock/Pyramid/assets/34318678/9bd567b6-bcd1-4c16-9a22-cb47de9622c5)
 
 
-## Ajouter un boutton
+## Ajouter un bouton
+
+Si on veut ajouter un bouton ...
+
 ## Ajouter un onglet
 ## Ajouter un menu contextuel
 
