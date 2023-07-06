@@ -87,7 +87,7 @@ addPanelsOn: aPyramidSimpleWindow
 ![image](https://github.com/OpenSmock/Pyramid/assets/34318678/bec685cb-9968-4517-ab0a-6c5ab3c64fdc)
 
 
-Le `builder` des zones `#topLeft`, `#topCenter` et `#topRight` et un objet `PyramidToolbarPanelBuilder`. Il faut utiliser la méthode `makeButtonWithIcon: aSpButtonPresenter order: aNumber` pour ajouter un nouveau bouton, avec `aSpButtonPresenter`, un bouton SPEC qui possède une icone mais pas de label, et `aNumber`, un nombre compris entre `-10000` et `10000`. Les boutons seront placés selon la valeur de `aNumber` croissant Attention certaines valeurs sont réservées.
+Le `builder` des zones `#topLeft`, `#topCenter` et `#topRight` est un objet `PyramidToolbarPanelBuilder`. Il faut utiliser la méthode `makeButtonWithIcon: aSpButtonPresenter order: aNumber` pour ajouter un nouveau bouton, avec `aSpButtonPresenter`, un bouton SPEC qui possède une icone mais pas de label, et `aNumber`, un nombre compris entre `-10000` et `10000`. Les boutons seront placés selon la valeur de `aNumber` croissant Attention certaines valeurs sont réservées.
 
 | Plugin                     | #topLeft                             | #topCenter   | #topRight                           |
 |----------------------------|--------------------------------------|--------------|-------------------------------------|
