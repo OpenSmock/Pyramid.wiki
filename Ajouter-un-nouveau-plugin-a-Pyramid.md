@@ -1,0 +1,60 @@
+# Ajouter un plugin
+
+Pyramid permet de rajouter facilement des plugins. Un plugin est un module qui va pouvoir accéder à différentes informations et systèmes lié à l'éditeur comme par exemple la liste des éléments racines, la liste des éléments sélectionnés, le système d'exécution des commandes avec l'historique intégré, le panneau de présentation des propriétés, la vue de l'éditeur, etc.
+
+Pour ajouter un plugin, il suffit de créer une nouvelle classe et de l'enregistrer auprès du `PyramidPluginManager`. La nouvelle classe créer doit implémenter obligatoirement 3 méthodes :
++ `#addPanelsOn:`, a pour argument un objet `PyramidWindow`. Permet de modifier la vue de l'éditeur.
++ `#configureBuilder:`, a pour argument un objet `PyramidEditorBuilder`. Permet de configurer le constructeur de l'éditeur.
++ `#connectOn:`, a pour argument un objet `PyramidEditor`. Permet de récupérer les informations de l'éditeur.
+
+### Exemple
+
+Ajout d'un plugin qui affiche dans le `Transcript` les commandes exécutées par Pyramid.
+
+Création d'une classe: `PyramidLogPlugin` qui implémente le trait TPyramidPlugin.
+
+```st
+Object << #PyramidLogPlugin
+	traits: {TPyramidPlugin};
+	slots: {};
+	tag: 'plugin-log';
+	package: 'Pyramid'
+
+```
+
+Ajout de la méthode de classe `initialize` pour enregistrer le plugin dans le `plugin manager`.
+
+```st
+initialize
+
+	PyramidPluginManager uniqueInstance addPlugin: self
+```
+
+Création d'une classe pour réaliser l'affichage dans le `Transcript`. Cette classe devra implémenter la commande `#useCommand:on:` pour s'interfacer avec la pipeline.
+```st
+Object << #PyramidTranscriptLogger
+	slots: {};
+	tag: 'plugin-log';
+	package: 'Pyramid'
+
+```
+Ajout de la méthode d'affichage.
+
+```st
+useCommand: aPyramidCommand on: aPyramidPipelineTarget
+
+	Transcript crShow: '[' , aPyramidCommand name , '] with: '
+		, aPyramidCommand state arguments printString , ' on: '
+		, aPyramidPipelineTarget collection printString
+```
+
+Enfin il ne reste plus qu'a connecter une instance de `PyramidTranscriptLogger` a l'éditeur Pyramid. Pour ce faire il suffit de modifier la méthode  `#connectOn:` de `PyramidLogPlugin`.
+
+```st
+connectOn: aPyramidEditor
+
+	aPyramidEditor commandPipeline workersBeforeExecute add: PyramidTranscriptLogger new
+```
+
+
+
