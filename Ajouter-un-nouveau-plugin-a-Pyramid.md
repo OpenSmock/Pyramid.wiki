@@ -56,5 +56,6 @@ connectOn: aPyramidEditor
 	aPyramidEditor commandPipeline workersBeforeExecute add: PyramidTranscriptLogger new
 ```
 
+![image](https://github.com/OpenSmock/Pyramid/assets/34318678/58ffb930-fa9d-4789-be23-5fff9e52bb35)
 
 
