@@ -59,3 +59,14 @@ connectOn: aPyramidEditor
 ![image](https://github.com/OpenSmock/Pyramid/assets/34318678/58ffb930-fa9d-4789-be23-5fff9e52bb35)
 
 
+# Ajouter un panneau
+
+## Ajouter un boutton
+## Ajouter un onglet
+## Ajouter un menu contextuel
+
+# Ajouter une commande / propriété
+
+## Commande
+## Propriété avec un présenteur simple
+## Propriété avec un présenteur custom
