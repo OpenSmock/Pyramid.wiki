@@ -61,6 +61,10 @@ connectOn: aPyramidEditor
 
 # Ajouter un panneau
 
+Nous allons maintenant voir pour ajouter différents panneaux à l'éditeur. Les panneaux sont gérer par un objet `PyramidWindow` qui fournit une API pour ajouter simplement de nouveaux panneaux. Il est possible de rajouter des panneaux dans 7 endroits avec le `PyramidWindow` par défaut. En fonction de l'endroit où l'on rajoute un panneau sa nature change, il peut être un bouton, un présenteur SPEC2 ou une entrée dans le menu de sélection.
+
+
+
 ## Ajouter un boutton
 ## Ajouter un onglet
 ## Ajouter un menu contextuel
