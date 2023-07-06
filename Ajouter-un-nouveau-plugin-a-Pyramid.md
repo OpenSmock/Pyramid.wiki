@@ -67,7 +67,7 @@ Il est possible de rajouter des panneaux dans 6 endroits avec le `PyramidWindow`
 
 ![image](https://github.com/OpenSmock/Pyramid/assets/34318678/9bd567b6-bcd1-4c16-9a22-cb47de9622c5)
 
-Pour ajouter un nouveau panneau il suffit de modifier la méthode `#addPanelOn:` d'un plugin Pyramid. 
+Pour ajouter un nouveau panneau il suffit de modifier la méthode `#addPanelsOn:` d'un plugin Pyramid. 
 
 ## Ajouter un bouton
 
