@@ -1,8 +1,8 @@
 # Ajouter un plugin
 
-Pyramid permet de rajouter facilement des plugins. Un plugin est un module qui va pouvoir accéder à différentes informations et systèmes lié à l'éditeur comme par exemple la liste des éléments racines, la liste des éléments sélectionnés, le système d'exécution des commandes avec l'historique intégré, le panneau de présentation des propriétés, la vue de l'éditeur, etc.
+Pyramid permet de rajouter facilement des plugins. Un plugin est un module qui permet de rajouter de nouvelles fonctionnalités à l'éditeur. Il va pouvoir accéder à différentes informations et systèmes liés à l'éditeur comme par exemple la liste des éléments racines, la liste des éléments sélectionnés, le système d'exécution des commandes avec l'historique intégré, le panneau de présentation des propriétés, la vue de l'éditeur, etc.
 
-Pour ajouter un plugin, il suffit de créer une nouvelle classe et de l'enregistrer auprès du `PyramidPluginManager`. La nouvelle classe créer doit implémenter obligatoirement 3 méthodes :
+Pour ajouter un plugin, il suffit de créer une nouvelle classe et de l'enregistrer auprès du singleton de `PyramidPluginManager`. La nouvelle classe créer doit implémenter obligatoirement 3 méthodes :
 + `#addPanelsOn:`, a pour argument un objet `PyramidWindow`. Permet de modifier la vue de l'éditeur.
 + `#configureBuilder:`, a pour argument un objet `PyramidEditorBuilder`. Permet de configurer le constructeur de l'éditeur.
 + `#connectOn:`, a pour argument un objet `PyramidEditor`. Permet de récupérer les informations de l'éditeur.
@@ -11,7 +11,7 @@ Pour ajouter un plugin, il suffit de créer une nouvelle classe et de l'enregist
 
 Ajout d'un plugin qui affiche dans le `Transcript` les commandes exécutées par Pyramid.
 
-Création d'une classe: `PyramidLogPlugin` qui implémente le trait TPyramidPlugin.
+Création d'une classe: `PyramidLogPlugin` qui utilise le trait TPyramidPlugin (qui contient les 3 méthodes obligatoires).
 
 ```st
 Object << #PyramidLogPlugin
@@ -22,15 +22,16 @@ Object << #PyramidLogPlugin
 
 ```
 
-Ajout de la méthode de classe `initialize` pour enregistrer le plugin dans le `plugin manager`.
+Ajout de la méthode de **classe** `initialize` pour enregistrer le plugin dans le singleton de `PyramidPluginManager`.
 
 ```st
 initialize
+	"Add this method on class side to install the plugin when the class is loaded."
 
 	PyramidPluginManager uniqueInstance addPlugin: self
 ```
 
-Création d'une classe pour réaliser l'affichage dans le `Transcript`. Cette classe devra implémenter la commande `#useCommand:on:` pour s'interfacer avec la pipeline.
+Création d'une classe pour réaliser l'affichage dans le `Transcript`. Cette classe doit implémenter la commande `#useCommand:on:` pour s'interfacer avec la pipeline.
 ```st
 Object << #PyramidTranscriptLogger
 	slots: {};
@@ -61,7 +62,7 @@ connectOn: aPyramidEditor
 
 # Ajouter un panneau
 
-Nous allons maintenant voir pour ajouter différents panneaux à l'éditeur. Les panneaux sont gérer par un objet `PyramidWindow` qui fournit une API pour ajouter simplement de nouveaux panneaux.
+Nous allons maintenant voir pour ajouter différents panneaux à l'éditeur. Les panneaux sont gérés par un objet `PyramidWindow` qui fournit une API pour ajouter simplement de nouveaux panneaux.
 
 Il est possible de rajouter des panneaux dans 6 endroits avec le `PyramidWindow` par défaut. En fonction de l'endroit où l'on rajoute un panneau sa nature change, il peut être un bouton, un présenteur SPEC2 ou une entrée dans le menu de sélection.
 
