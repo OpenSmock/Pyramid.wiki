@@ -131,8 +131,15 @@ testSetValueForWith
 
 Now we need to create a view that can display our property and offer the possibility to the user to change it. This view will use the common API for the properties's views define in  `PyramidInputPresenter`.
 
-We want to have a simple text entry to enter the text. It already exist, it is called `PyramidTextInputPresenter`. To install the property we create a plugin.
+We want to have a simple text entry to enter the text. It already exist, it is called `PyramidTextInputPresenter`. So we do not need to create a custom one. If you want to create a custom one you must implements the `PyramidInputPresenter` API.
+                                                                                                    
+* `emptyValue` sets the input to an empty value state where the property has no value.
+* `mixedValues` sets the input to a mixed values state where objects inside the collection have differents values.
+* `value` returns the value inside the input.
+* `value: anObject` sets the value of the input without triggering whenValueChangedDo block.
+* `whenValueChangedDo: aBlock` a block to trigger when the value is updated. As one argument who is the new value of the property.
 
+To install the property we create a plugin.
 
 ```st
 Object << #PyramidBlocTextPlugin
