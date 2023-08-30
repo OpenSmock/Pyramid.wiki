@@ -207,3 +207,7 @@ PyramidLogPlugin >> connectOn: aPyramidEditor [
 	aPyramidEditor propertiesManager commandExecutor:
 		self logCommandExecutor ].
 ```
+
+## Results
+
+![Pharo_2CFMYbyQt1](https://github.com/OpenSmock/Pyramid/assets/34318678/70c796f5-17e3-4aca-9ec9-1d7162036216)
