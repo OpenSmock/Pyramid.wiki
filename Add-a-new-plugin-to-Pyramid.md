@@ -87,7 +87,9 @@ PyramidLogPlugin>> initialize [
 
 PyramidLogPlugin >> updateButtonIconAndHelp [
 	self logSwitchButton icon: self logSwitchModel asIcon.
-	self logSwitchButton help: self logSwitchModel asHelp ].
+	self logSwitchButton adapter ifNotNil: [ :adapater |
+		adapater widgetDo: [ :w |
+			w setBalloonText: self logSwitchModel asHelp ] ] ].
 ```
 
 ```st
